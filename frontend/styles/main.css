@@ -66,6 +66,9 @@
         }
     }
 }
+
+
+
 [data-layout="footer"] {
     background-color: var(--color-white);
     display: flex;
@@ -103,14 +106,321 @@
 /* Styling of all available page components. */
 [data-page] {
     width: 100%;
-    height: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    margin: 0;
+    padding: 0;
+
+    background-color: #F9F9F7;
 }
 
-/* Styling photo Projekt Page */
-[data-page="photo"] {
-    width: 100%;
-    height: 100%;
-    background-color: var(--color-white);
+/* -------------
+Styling photo Fotoprojekt Page */
+
+[data-page="photographicproject"] {
+    
+
+    /*HERO*/
+
+    .hero-container {
+        width: 90vw;
+        min-height: 500px;
+        height: 85vh;
+        padding: 3%;
+        box-sizing: border-box;
+        background-color: #E7EBF3;
+
+        display: grid;
+        grid-template-columns: minmax(220px, 0.8fr) minmax(0, 2fr);
+        gap: 8%;
+        align-items: center;
+    }
+
+
+    /*  HERO TEXT */
+
+    .hero-text-container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+    }
+
+    .back-link {
+        font-family: "Iosevka Charon Mono", monospace;
+        font-size: 11px;
+        text-decoration: none;
+        text-transform: uppercase;
+        color: #222;
+        margin-bottom: 35px;
+    }
+
+    .project-title {
+        font-family: "MonteCarlo", cursive;
+        font-size: clamp(38px, 4vw, 52px);
+        font-weight: 400;
+        margin: 0 0 15px;
+        text-align: left;
+    }
+
+    .lead-text {
+        font-family: "Iosevka Charon Mono", monospace;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.5;
+        margin-bottom: 12px;
+    }
+
+    .project-text {
+        font-family: "Iosevka Charon Mono", monospace;
+        font-size: 11px;
+        font-weight: 300;
+        line-height: 1.5;
+    }
+
+    .project-text p {
+        margin: 0 0 10px;
+    }
+
+
+    /* ========================================
+    HERO IMAGE
+    ======================================== */
+
+    .hero-image-container {
+        min-width: 0;
+        height: 100%;
+
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        align-items: center;
+        justify-items: end;
+        gap: 20px;
+    }
+
+    .production-date {
+        width: 100%;
+        margin: 0;
+
+        font-family: "Iosevka Charon Mono", monospace;
+        font-size: 10px;
+        text-align: right;
+    }
+
+    .hero-image {
+        display: block;
+        width: 100%;
+        
+        object-fit: contain;
+    }
+
+    .next-project-link {
+        font-family: "Iosevka Charon Mono", monospace;
+        font-size: 11px;
+        text-decoration: none;
+        text-transform: uppercase;
+        color: #222;
+    }
+
+
+    /* ========================================
+    GALLERY
+    ======================================== */
+
+    .gallery-section {
+        width: 90vw;
+        min-height: 100vh;
+        padding-top: 5%;
+    }
+
+    .gallery-title {
+        font-family: "MonteCarlo", cursive;
+        font-size: clamp(38px, 4vw, 52px);
+        font-weight: 400;
+        text-align: center;
+        margin: 0 0 20px;
+    }
+
+    .project-gallery {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-auto-rows: 80%;
+        gap: 5px;
+    }
+
+    .gallery-item {
+        display: block;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: none;
+        background: #ddd;
+        overflow: hidden;
+        cursor: pointer;
+    }
+
+    .gallery-item img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover img {
+        transform: scale(1.04);
+    }
+
+    /* Hochformatige Bilder erstrecken sich über zwei Reihen */
+    .gallery-item.portrait {
+        grid-row: span 2;
+    }
+
+
+    /* ========================================
+    LIGHTBOX
+    ======================================== */
+
+    .lightbox {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+
+        background: rgba(0, 0, 0, 0.95);
+
+        align-items: center;
+        justify-content: center;
+    }
+
+    .lightbox.active {
+        display: flex;
+    }
+
+    .lightbox-content {
+        width: 85%;
+        height: 85%;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .lightbox-content img {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .lightbox-close,
+    .lightbox-prev,
+    .lightbox-next {
+        position: absolute;
+        color: white;
+        background: none;
+        border: none;
+        cursor: pointer;
+    }
+
+    .lightbox-close {
+        top: 20px;
+        right: 30px;
+        font-size: 45px;
+    }
+
+    .lightbox-prev,
+    .lightbox-next {
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 35px;
+        padding: 20px;
+    }
+
+    .lightbox-prev {
+        left: 15px;
+    }
+
+    .lightbox-next {
+        right: 15px;
+    }
+
+    
+    /* Tablet
+    ======================================== */
+    @media (max-width: 900px) {
+        .hero-container {
+            grid-template-columns: 1fr 1.5fr;
+            gap: 5%;
+            min-height: 420px;
+        }
+
+        .project-gallery {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-auto-rows: 130px;
+        }
+
+    }
+
+
+    /* MOBILE
+    ======================================== */
+
+    @media (max-width: 600px) {
+
+        main[data-page="photographicproject"] {
+            padding: 0 15px;
+            gap: 40px;
+        }
+
+        .hero-container {
+            grid-template-columns: 1fr;
+            gap: 35px;
+            padding: 30px 20px;
+        }
+
+        .hero-text-container {
+            order: 2;
+        }
+
+        .hero-image-container {
+            order: 1;
+            min-height: 280px;
+        }
+
+        .hero-image {
+            max-height: 300px;
+        }
+
+        .back-link {
+            margin-bottom: 20px;
+        }
+
+        .project-gallery {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-auto-rows: 130px;
+            gap: 5px;
+        }
+
+        .lightbox-content {
+            width: 90%;
+            height: 75%;
+        }
+
+        .lightbox-prev {
+            left: 0;
+        }
+
+        .lightbox-next {
+            right: 0;
+        }
 }
 
 /* Styling of all available module components. */

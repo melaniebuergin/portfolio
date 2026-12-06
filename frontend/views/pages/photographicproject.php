@@ -2,47 +2,152 @@
 $photographicproject = get_photographicproject_by_id( get_the_ID() );
 ?>
 
+
 <main data-page="photographicproject">
 
-    <h1><?= esc_html( $photographicproject['title'] ); ?></h1>
+    <!-- Hero -->
+    <section class="hero-container">
 
-    <?php if ( ! empty( $photographicproject['production_date'] ) ) : ?>
-        <p class="production-date">
-            <?= esc_html( $photographicproject['production_date'] ); ?>
-        </p>
-    <?php endif; ?>
+        <section class="hero-content">
+            <!-- Projekttext -->
+            <div class="hero-text-container">
 
-    <?php if ( ! empty( $photographicproject['lead_text'] ) ) : ?>
-        <div class="lead-text">
-            <?= esc_html( $photographicproject['lead_text'] ); ?>
-        </div>
-    <?php endif; ?>
+                <a class="back-link" href="#">
+                    &lt; Zur Bibliothek
+                </a>
 
-    <!-- Beschreibung -->
-    <div class="text">
-        <?= wpautop( esc_html( $photographicproject['text'] ) ); ?>
-    </div>
+                <h1 class="project-title">
+                    <?= esc_html( $photographicproject['title'] ); ?>
+                </h1>
 
-    <?php if ( ! empty( $photographicproject['image'] ) ) : ?>
-        <?php
-        $image_id = $photographicproject['image'];
-        $image_url = wp_get_attachment_image_url( $image_id, 'large' );
-        $image_alt = get_post_meta( $image_id, '_wp_attachment_image_alt', true );
-        ?>
-        <img src="<?= esc_url( $image_url ); ?>" alt="<?= esc_attr( $image_alt ); ?>">
-    <?php endif; ?>
+                <?php if ( ! empty( $photographicproject['lead_text'] ) ) : ?>
+                    <div class="lead-text">
+                        <?= wpautop( esc_html( $photographicproject['lead_text'] ) ); ?>
+                    </div>
+                <?php endif; ?>
 
+                <?php if ( ! empty( $photographicproject['text'] ) ) : ?>
+                    <div class="project-text">
+                        <?= wp_kses_post( $photographicproject['text'] ); ?>
+                    </div>
+                <?php endif; ?>
+
+            </div>
+
+
+            <!-- Projektbild -->
+            <div class="hero-image-container">
+
+                <?php if ( ! empty( $photographicproject['production_date'] ) ) : ?>
+                    <p class="production-date">
+                        <?= esc_html( $photographicproject['production_date'] ); ?>
+                    </p>
+                <?php endif; ?>
+
+                <?php if ( ! empty( $photographicproject['image'] ) ) : ?>
+
+                    <?php
+                    $image_id = $photographicproject['image'];
+                    $image_alt = get_post_meta(
+                        $image_id,
+                        '_wp_attachment_image_alt',
+                        true
+                    );
+                    ?>
+
+                    <?= wp_get_attachment_image(
+                        $image_id,
+                        'large',
+                        false,
+                        array(
+                            'class' => 'hero-image',
+                            'alt'   => $image_alt
+                        )
+                    ); ?>
+
+                <?php endif; ?>
+            </div>
+        
+        </section>
+        <a class="next-project-link" href="#">
+            Nächstes Projekt &gt;
+        </a>
     
+    </section>
 
-    <!-- Media Gallery -->
+
+    <!-- Galerie -->
     <?php if ( ! empty( $photographicproject['gallery'] ) ) : ?>
-        <div class="gallery">
-            <?php foreach ( $photographicproject['gallery'] as $image ) : ?>
-                <div class="gallery-item">
-                    <img src="<?= esc_url( wp_get_attachment_image_url( $image, 'large' ) ); ?>" alt="<?= esc_attr( get_post_meta( $image, '_wp_attachment_image_alt', true ) ); ?>">
-                </div>
-            <?php endforeach; ?>
+
+        <section class="gallery-section">
+
+            <h2 class="gallery-title">Galerie</h2>
+
+            <div class="project-gallery">
+
+                <?php foreach ( $photographicproject['gallery'] as $index => $image ) :
+
+                    $image_url = wp_get_attachment_image_url( $image, 'large' );
+                    $full_url  = wp_get_attachment_image_url( $image, 'full' );
+                    $image_alt = get_post_meta(
+                        $image,
+                        '_wp_attachment_image_alt',
+                        true
+                    );
+
+                    $metadata = wp_get_attachment_metadata( $image );
+
+                    $is_portrait = ! empty( $metadata['height'] )
+                        && ! empty( $metadata['width'] )
+                        && $metadata['height'] > $metadata['width'];
+
+                ?>
+
+                    <button
+                        class="gallery-item <?= $is_portrait ? 'portrait' : 'landscape'; ?>"
+                        type="button"
+                        data-index="<?= esc_attr( $index ); ?>"
+                        data-full="<?= esc_url( $full_url ); ?>"
+                        data-alt="<?= esc_attr( $image_alt ); ?>"
+                        aria-label="Bild vergrössern"
+                    >
+
+                        <img
+                            src="<?= esc_url( $image_url ); ?>"
+                            alt="<?= esc_attr( $image_alt ); ?>"
+                            loading="lazy"
+                        >
+
+                    </button>
+
+                <?php endforeach; ?>
+
+            </div>
+
+        </section>
+
+
+        <!-- Lightbox -->
+        <div class="lightbox" id="gallery-lightbox" aria-hidden="true">
+
+            <button class="lightbox-close" type="button" aria-label="Schliessen">
+                &times;
+            </button>
+
+            <button class="lightbox-prev" type="button" aria-label="Vorheriges Bild">
+                &#10094;
+            </button>
+
+            <div class="lightbox-content">
+                <img src="" alt="" id="lightbox-image">
+            </div>
+
+            <button class="lightbox-next" type="button" aria-label="Nächstes Bild">
+                &#10095;
+            </button>
+
         </div>
+
     <?php endif; ?>
 
 </main>
