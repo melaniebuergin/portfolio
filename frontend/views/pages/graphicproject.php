@@ -2,12 +2,10 @@
 $graphicproject = get_graphicproject_by_id( get_the_ID() );
 ?>
 
-
 <main data-page="graphicproject">
 
     <!-- Hero -->
     <section class="hero-container">
-
         <section class="hero-content">
             <!-- Projekttext -->
             <div class="hero-text-container">
@@ -81,11 +79,12 @@ $graphicproject = get_graphicproject_by_id( get_the_ID() );
 
         <section class="gallery-section">
 
-            <h2 class="subtitle">
-                <?= esc_html( $graphicproject['subtitle'] ); ?>
-            </h2>
+            
             <div class="project-info">
-                <?= wp_kses_post( $graphicproject['project_info'] ); ?>
+                <h2 class="subtitle">
+                <?= esc_html( $graphicproject['subtitle'] ); ?>
+                </h2>
+                <p><?= wp_kses_post( $graphicproject['project_info'] ); ?></p>
             </div>
 
 

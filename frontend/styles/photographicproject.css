@@ -10,6 +10,7 @@
     grid-auto-rows: 220px;
     grid-auto-flow: dense;
     gap: 12px;
+    background-color: #eb1111;
 }
 
 /* Gallery Items */
