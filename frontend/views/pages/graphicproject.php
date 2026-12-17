@@ -74,19 +74,25 @@ $graphicproject = get_graphicproject_by_id( get_the_ID() );
     </section>
 
 
+
     <!-- Galerie -->
     <?php if ( ! empty( $graphicproject['gallery'] ) ) : ?>
 
         <section class="gallery-section">
 
-            
-            <div class="project-info">
-                <h2 class="subtitle">
-                <?= esc_html( $graphicproject['subtitle'] ); ?>
-                </h2>
-                <p><?= wp_kses_post( $graphicproject['project_info'] ); ?></p>
+            <div class="paper-background"
+                style="background-image: url('https://portfolio.melaniesue.ch/wp-content/uploads/2026/12/papier-scaled.png');">
             </div>
 
+            <div class="project-info">
+                <h2 class="subtitle">
+                    <?= esc_html( $graphicproject['subtitle'] ); ?>
+                </h2>
+
+                 <p>
+                  <?= wp_kses_post( $graphicproject['project_info'] ); ?>
+                 </p>
+            </div>
 
 
             <div class="project-gallery">

@@ -21,6 +21,7 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    overflow: visible;
 }
 
 /* Styling of all available layout components. */
@@ -266,11 +267,14 @@ Styling PROJEKTSEITEN:  PHOTOGRAPHIC PROJECT
         }
 
 
+
+
+                
         /* =====================================
         GALLERY SECTION
         ===================================== */
 
-        .gallery-section {
+        .phoo-gallery-section {
             width: 90vw;
             padding: 0 0 5%;
             box-sizing: border-box;
@@ -281,7 +285,7 @@ Styling PROJEKTSEITEN:  PHOTOGRAPHIC PROJECT
             gap: 25px;
         }
 
-        .gallery-title {
+        .photo-gallery-title {
             width: 100%;
             margin: 0;
 
@@ -297,515 +301,71 @@ Styling PROJEKTSEITEN:  PHOTOGRAPHIC PROJECT
         PHOTO GRID
         ===================================== */
 
-        .project-gallery {
-            width: 100%;
-
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-
-            /* Höhe einer normalen Rasterzeile */
-            grid-auto-rows: clamp(120px, 15vw, 190px);
-
-            gap: 6px;
-
-            grid-auto-flow: row;
-            align-items: stretch;
+        .photo-gallery-section {
+            width: 90vw;
         }
 
-        .gallery-item {
-            position: relative;
+        /* Galeriecontainer */
 
+        .photo-gallery {
             display: flex;
-            align-items: center;
-            justify-content: center;
-
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 12px;
             width: 100%;
-            height: 100%;
-            min-width: 0;
-            min-height: 0;
+            padding-top: 5%;
+        }
 
+        /* Einzelne Bilder */
+
+        .photo-gallery-item {
+            display: block;
+            flex: 0 0 auto;
             padding: 0;
             border: 0;
-            border-radius: 0;
-
-            background-color: #D9D9D9;
-
-            cursor: pointer;
+            margin: 0;
+            background: transparent;
             overflow: hidden;
+            cursor: pointer;
         }
 
-        /* Querformat: eine Rasterzeile */
+        /* Bilder proportional anzeigen */
 
-        .gallery-item.landscape {
-            grid-row: span 1;
-        }
-
-        /* Hochformat: zwei Rasterzeilen */
-
-        .gallery-item.portrait {
-            grid-row: span 2;
-        }
-
-        /* Fotos vollständig anzeigen, ohne Beschnitt */
-
-        .gallery-item img {
+        .photo-gallery-item img {
             display: block;
-
             width: 100%;
             height: 100%;
-
             object-fit: contain;
-            object-position: center;
-
             transition: transform 0.4s ease;
         }
 
-        .gallery-item:hover img {
+        /* Hover-Effekt */
+
+        .photo-gallery-item:hover img {
             transform: scale(1.025);
         }
 
 
         /* =====================================
-        LIGHTBOX
+        RESPONSIVE PHOTO GALLERY
         ===================================== */
 
-        .lightbox {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
+        @media (max-width: 768px) {
 
-            display: none;
-            align-items: center;
-            justify-content: center;
+            .photo-gallery {
+                gap: 8px;
+            }
 
-            padding: 5%;
-            box-sizing: border-box;
-
-            background: rgba(0, 0, 0, 0.92);
         }
 
-        .lightbox[aria-hidden="false"] {
-            display: flex;
-        }
+        @media (max-width: 425px) {
 
-        .lightbox-content {
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            .photo-gallery {
+                gap: 6px;
+            }
 
-            width: 100%;
-            height: 100%;
-            min-width: 0;
-            min-height: 0;
-        }
-
-        .lightbox-content img {
-            display: block;
-
-            max-width: 85vw;
-            max-height: 85svh;
-
-            width: auto;
-            height: auto;
-
-            object-fit: contain;
-        }
-
-        .lightbox-close,
-        .lightbox-prev,
-        .lightbox-next {
-            position: absolute;
-            z-index: 2;
-
-            padding: 10px;
-            border: 0;
-
-            background: transparent;
-            color: #fff;
-
-            cursor: pointer;
-        }
-
-        .lightbox-close {
-            top: 20px;
-            right: 25px;
-            font-size: 38px;
-        }
-
-        .lightbox-prev {
-            left: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 30px;
-        }
-
-        .lightbox-next {
-            right: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 30px;
         }
 }
-
-
-/* ==== RESPONSIVE BREAKPOINTS PHOTOGRAPHIC PROJECT ==== */
-
-    /* BREAKPOINT: max-width 1514px */
-    @media (max-width: 1514px) {
-        [data-page="photographicproject"] {
-
-            .hero-content {
-                grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-                gap: 5%;
-            }
-
-            .hero-image-container {
-                height: 70svh;
-            }
-
-            .project-gallery {
-                grid-auto-rows: clamp(120px, 15vw, 180px);
-            }
-        }
-    }
-
-    /* BREAKPOINT: xl */
-    @media (max-width: 1280px) {
-        [data-page="photographicproject"] {
-
-            .hero-content {
-                grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-                gap: 4%;
-            }
-
-            .hero-image-container {
-                height: 65svh;
-            }
-
-            .project-title {
-                font-size: clamp(50px, 6vw, 75px);
-            }
-
-            .gallery-title {
-                font-size: clamp(42px, 5vw, 60px);
-            }
-
-            .project-gallery {
-                grid-auto-rows: clamp(110px, 15vw, 170px);
-            }
-        }
-    }
-
-    /* BREAKPOINT: lg */
-    @media (max-width: 1024px) {
-        [data-page="photographicproject"] {
-
-            .hero-container,
-            .gallery-section {
-                width: 94vw;
-            }
-
-            .hero-content {
-                gap: 3%;
-            }
-
-            .hero-image-container {
-                height: 60svh;
-            }
-
-            .project-title {
-                font-size: clamp(45px, 5.5vw, 65px);
-            }
-
-            .project-gallery {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                grid-auto-rows: clamp(130px, 18vw, 190px);
-            }
-        }
-    }
-
-    /* BREAKPOINT: md */
-    @media (max-width: 768px) {
-        [data-page="photographicproject"] {
-
-            /* HEADER SECTION */
-
-            .hero-container {
-                min-height: 0;
-                height: auto;
-                padding: 8% 6%;
-
-                display: flex;
-                flex-direction: column;
-                justify-content: flex-start;
-            }
-
-            .hero-content {
-                display: flex !important;
-                flex-direction: column !important;
-                flex-wrap: nowrap;
-
-                width: 100%;
-                flex: none;
-                gap: 30px;
-                align-items: stretch;
-            }
-
-            /* Bild oberhalb von Titel und Text */
-
-            .hero-image-container {
-                order: 1;
-
-                display: flex;
-                flex-direction: column;
-
-                width: 100%;
-                height: auto;
-                min-height: 0;
-                flex: none;
-
-                gap: 15px;
-                align-items: stretch;
-            }
-
-            .production-date {
-                order: 1;
-                width: 100%;
-                text-align: right;
-            }
-
-            .hero-image {
-                order: 2;
-
-                display: block;
-                width: 100%;
-                height: 50svh;
-                min-height: 300px;
-                max-height: 500px;
-
-                object-fit: contain;
-                object-position: center;
-            }
-
-            .hero-text-container {
-                order: 2;
-
-                display: flex;
-                flex-direction: column;
-
-                width: 100%;
-                max-width: 100%;
-                min-width: 0;
-                flex: none;
-            }
-
-            .project-title {
-                font-size: clamp(55px, 10vw, 80px);
-            }
-
-            .next-project-link {
-                margin-top: 25px;
-            }
-
-
-            /* GALLERY SECTION */
-
-            .gallery-section {
-                width: 90vw;
-                padding: 0 0 8%;
-                gap: 25px;
-            }
-
-            .gallery-title {
-                font-size: clamp(42px, 8vw, 60px);
-            }
-
-            .project-gallery {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                grid-auto-rows: clamp(120px, 23vw, 190px);
-                gap: 6px;
-            }
-
-
-            /* LIGHTBOX */
-
-            .lightbox-content img {
-                max-width: 90vw;
-                max-height: 80svh;
-            }
-        }
-    }
-
-
-    /* BREAKPOINT: sm */
-    @media (max-width: 640px) {
-        [data-page="photographicproject"] {
-
-            .hero-container,
-            .gallery-section {
-                width: 90vw;
-            }
-
-            .hero-container {
-                padding: 9% 5%;
-            }
-
-            .hero-content {
-                gap: 25px;
-            }
-
-            .hero-image {
-                height: 45svh;
-                min-height: 260px;
-                max-height: 420px;
-            }
-
-            .project-title {
-                font-size: clamp(48px, 11vw, 68px);
-            }
-
-            .lead-text {
-                font-size: 12px;
-            }
-
-            .project-text {
-                font-size: 11px;
-            }
-
-            .gallery-section {
-                gap: 22px;
-            }
-
-            .gallery-title {
-                font-size: 48px;
-            }
-
-            .project-gallery {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                grid-auto-rows: clamp(130px, 32vw, 210px);
-                gap: 6px;
-            }
-
-            .lightbox-close {
-                top: 10px;
-                right: 10px;
-            }
-
-            .lightbox-prev {
-                left: 5px;
-            }
-
-            .lightbox-next {
-                right: 5px;
-            }
-        }
-    }
-
-    /* BREAKPOINT: xs */
-    @media (max-width: 425px) {
-        [data-page="photographicproject"] {
-
-            .hero-container {
-                min-height: 0;
-                height: auto;
-                padding: 10% 4%;
-            }
-
-            .hero-content {
-                gap: 25px;
-            }
-
-            .hero-image {
-                height: 42svh;
-                min-height: 230px;
-                max-height: 380px;
-            }
-
-            .back-link {
-                margin-bottom: 25px;
-                font-size: 11px;
-            }
-
-            .project-title {
-                font-size: clamp(48px, 13vw, 65px);
-            }
-
-            .production-date,
-            .next-project-link {
-                font-size: 10px;
-            }
-
-            .gallery-section {
-                padding-bottom: 10%;
-                gap: 20px;
-            }
-
-            .gallery-title {
-                font-size: 42px;
-            }
-
-            .project-gallery {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                grid-auto-rows: clamp(120px, 34vw, 170px);
-                gap: 5px;
-            }
-
-            .lightbox-content img {
-                max-width: 94vw;
-                max-height: 75svh;
-            }
-        }
-    }
-
-    /* BREAKPOINT: xxs */
-    @media (max-width: 400px) {
-        [data-page="photographicproject"] {
-
-            .hero-container {
-                padding-left: 5%;
-                padding-right: 5%;
-            }
-
-            .hero-content {
-                gap: 20px;
-            }
-
-            .hero-image {
-                height: 38svh;
-                min-height: 210px;
-                max-height: 320px;
-            }
-
-            .project-title {
-                font-size: 46px;
-            }
-
-            .lead-text {
-                font-size: 11px;
-            }
-
-            .project-text {
-                font-size: 10px;
-            }
-
-            .gallery-section {
-                gap: 18px;
-            }
-
-            .gallery-title {
-                font-size: 38px;
-            }
-
-            .project-gallery {
-                grid-auto-rows: clamp(110px, 34vw, 150px);
-                gap: 5px;
-            }
-        }
-    }
-
-
-
-
 
 /* ====================================================
    STYLING PROJEKTSEITEN: GRAPHIC PROJECT
@@ -972,7 +532,7 @@ Styling PROJEKTSEITEN:  PHOTOGRAPHIC PROJECT
         align-items: center;
         column-gap: 5%;
 
-        overflow: hidden;
+        overflow: visible;
     }
 
     /* PAPER BACKGROUND */
@@ -980,27 +540,27 @@ Styling PROJEKTSEITEN:  PHOTOGRAPHIC PROJECT
     .paper-background {
         position: absolute;
         z-index: 0;
-        left: -1%;
+
+        width: 70%;
+        height: 90%;
+
+        left: 30%;
         top: 50%;
-        transform: translateY(-50%);
+        transform: translate(-50%, -50%);
 
-        width: 53%;
-        height: 75%;
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
 
-        object-fit: fill;
         pointer-events: none;
     }
-
-    /* PROJECT INFO */
 
     .project-info {
         position: relative;
         z-index: 1;
-
         grid-column: 1;
         grid-row: 1;
         align-self: center;
-
         font-family: "Iosevka Charon Mono", monospace;
         font-size: clamp(10px, 0.75vw, 13px);
         line-height: 1.5;
@@ -1108,7 +668,23 @@ Styling PROJEKTSEITEN:  PHOTOGRAPHIC PROJECT
         z-index: 5;
         transform: rotate(1deg);
     }
+
+
+     /* Vorderstes Bild verlässt den Stapel */
+
+    .gallery-item.is-leaving {
+        transform: translateX(120%) rotate(12deg);
+        opacity: 0;
+    }
+
+    /* Verhindert Animationen beim Neuordnen */
+
+    .project-gallery.is-reordering .gallery-item {
+        transition: none !important;
+    }
 }
+
+   
 
 
 /* ====== RESPONSIVE BREAKPOINTS PROJECT PAGES: GRAPHIC PROJECT ====== */

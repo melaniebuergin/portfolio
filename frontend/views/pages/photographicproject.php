@@ -79,21 +79,17 @@ $photographicproject = get_photographicproject_by_id( get_the_ID() );
     <!-- Galerie -->
     <?php if ( ! empty( $photographicproject['gallery'] ) ) : ?>
 
-        <section class="gallery-section">
+        <section class="photo-gallery-section">
 
-            <h2 class="gallery-title">Galerie</h2>
+            <h2 class="photo-gallery-title">Galerie</h2>
 
-            <div class="project-gallery">
+            <div class="photo-gallery">
 
                 <?php foreach ( $photographicproject['gallery'] as $index => $image ) :
 
                     $image_url = wp_get_attachment_image_url( $image, 'large' );
                     $full_url  = wp_get_attachment_image_url( $image, 'full' );
-                    $image_alt = get_post_meta(
-                        $image,
-                        '_wp_attachment_image_alt',
-                        true
-                    );
+                    $image_alt = get_post_meta( $image, '_wp_attachment_image_alt', true );
 
                     $metadata = wp_get_attachment_metadata( $image );
 
@@ -104,7 +100,7 @@ $photographicproject = get_photographicproject_by_id( get_the_ID() );
                 ?>
 
                     <button
-                        class="gallery-item <?= $is_portrait ? 'portrait' : 'landscape'; ?>"
+                        class="photo-gallery-item <?= $is_portrait ? 'photo-portrait' : 'photo-landscape'; ?>"
                         type="button"
                         data-index="<?= esc_attr( $index ); ?>"
                         data-full="<?= esc_url( $full_url ); ?>"
@@ -126,28 +122,26 @@ $photographicproject = get_photographicproject_by_id( get_the_ID() );
 
         </section>
 
+        <!-- Photo Lightbox -->
+        <div class="photo-lightbox" id="photo-gallery-lightbox" aria-hidden="true">
 
-        <!-- Lightbox -->
-        <div class="lightbox" id="gallery-lightbox" aria-hidden="true">
-
-            <button class="lightbox-close" type="button" aria-label="Schliessen">
+            <button class="photo-lightbox-close" type="button" aria-label="Schliessen">
                 &times;
             </button>
 
-            <button class="lightbox-prev" type="button" aria-label="Vorheriges Bild">
+            <button class="photo-lightbox-prev" type="button" aria-label="Vorheriges Bild">
                 &#10094;
             </button>
 
-            <div class="lightbox-content">
-                <img src="" alt="" id="lightbox-image">
+            <div class="photo-lightbox-content">
+                <img src="" alt="" id="photo-lightbox-image">
             </div>
 
-            <button class="lightbox-next" type="button" aria-label="Nächstes Bild">
+            <button class="photo-lightbox-next" type="button" aria-label="Nächstes Bild">
                 &#10095;
             </button>
 
         </div>
 
     <?php endif; ?>
-
 </main>
