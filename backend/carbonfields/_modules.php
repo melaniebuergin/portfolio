@@ -12,7 +12,7 @@ Container::make('post_meta', 'Module')
                 Field::make('text', 'title', 'Titel')->set_required(),
                 Field::make('image', 'image', 'Bild')->set_required(),
             ])
-            // todo: add new modules here
+            // neues Module: Projektseite
             ->add_fields('overview_projects', 'Übersicht Projekte', [
                 Field::make('association', 'selection', 'Auswahl Projekte')
                 ->set_types([
@@ -25,6 +25,15 @@ Container::make('post_meta', 'Module')
                         ]
                     ])
             ])
+
+            // neues Module: About-Seite
+            ->add_fields('about_page', 'About', [
+                Field::make('text', 'title', 'Titel')->set_required(),
+                Field::make('rich_text', 'about_text', 'About Text')->set_required(),
+                Field::make('image', 'about_image', 'Portrait')->set_required(),
+            ])
+
+
             // -> SETTINGS
             ->set_layout('tabbed-vertical')
     ]);
@@ -45,8 +54,10 @@ function render_modules (): void {
                 $module['selection'] = array_map(function ($item) {
                     return (int) $item['id'];
                 }, $module['selection']);
+                break;
 
-
+             case 'about_page':
+                $module['about_image'] = get_media_by_id($module['about_image'], 'full');
                 break;
                 // todo: add data modifications for modules here as a new case
         }

@@ -142,6 +142,111 @@
 }
 
 
+[data-module="about_page"] {
+    width: 90vw;
+    padding: 0 0;
+    margin: 0 0;
+
+    .about-page {
+        background-color: var(--color-blue);
+        margin: 0 0;
+        padding: 4%;
+        box-sizing: border-box;
+        min-height: 100vh;
+    }
+
+    /* Zurück-Link */
+    .project-back {
+        font-family: "Iosevka Charon Mono", monospace;
+            font-size: 11px;
+            text-decoration: none;
+            text-transform: uppercase;
+            color: #222;
+            margin-bottom: 35px;
+    }
+    .project-back:hover {
+        opacity: 0.5;
+    }
+
+    /* Titel Projekt-Bibliothek */
+    .about-title {
+        font-family: "MonteCarlo";
+        text-align: center;
+        margin: 0 0 80px;
+        font-size: clamp(80px, 8vw, 115px);
+        font-weight: normal;
+        line-height: 0.9;
+        color: var(--color-black);
+        margin: 13% 0% 12% 0%;
+    }
+
+    .about-title small {
+        display: block;
+        font-family: "Iosevka Charon Mono", monospace;
+        font-weight: 300;
+        font-size: 25px;
+        font-style: normal;
+        text-transform: uppercase;
+        margin-left: 180px;
+        margin-top: 10px;
+    }
+
+    .aboutgrid {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        gap: 22px;
+        margin: 0 auto;
+        align-items: center;
+         margin-bottom: 12%;
+    }
+
+    .aboutgrid img {
+        width: 35vw;
+         z-index: 1;
+    }
+
+    .paper-background {
+        position: absolute;
+        z-index: 0;
+
+        width: 55%;
+        height: 90%;
+
+        left: 1%;
+    
+
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+
+        pointer-events: none;
+    }
+
+     .about-textarea {
+        position: relative;
+        z-index: 1;
+        align-self: center;
+        font-family: "Iosevka Charon Mono", monospace;
+        font-size: clamp(10px, 0.75vw, 13px);
+        line-height: 1.5;
+    }
+
+     .projectcard {
+        display: block;
+        background-color: #fff;
+        width: 30%;
+        padding: 18px;
+        text-decoration: none;
+        color: #222;
+        text-align: center;
+        transition: transform 0.3s ease;
+        filter: drop-shadow(color-mix(in srgb, var(--color-black) 15%, transparent) 5px 5px 5px)
+    }
+
+}
+
+
 
 [data-module="overview_projects"] {
     
