@@ -125,23 +125,26 @@ $photographicproject = get_photographicproject_by_id( get_the_ID() );
         <!-- Photo Lightbox -->
         <div class="photo-lightbox" id="photo-gallery-lightbox" aria-hidden="true">
 
-            <button class="photo-lightbox-close" type="button" aria-label="Schliessen">
-                &times;
-            </button>
+        <button class="photo-lightbox-close" type="button" aria-label="Lightbox schliessen"> 
+            &times;
+        </button>
 
-            <button class="photo-lightbox-prev" type="button" aria-label="Vorheriges Bild">
-                &#10094;
-            </button>
+        <button class="photo-lightbox-prev" type="button" aria-label="Vorheriges Bild">
+            &#10094;
+        </button>
 
-            <div class="photo-lightbox-content">
-                <img src="" alt="" id="photo-lightbox-image">
-            </div>
-
-            <button class="photo-lightbox-next" type="button" aria-label="Nächstes Bild">
-                &#10095;
-            </button>
-
+        <div class="photo-lightbox-content">
+            <img src="" alt="" id="photo-lightbox-image">
         </div>
+
+        <button
+            class="photo-lightbox-next"
+            type="button"
+            aria-label="Nächstes Bild">
+            &#10095;
+        </button>
+
+    </div>
 
     <?php endif; ?>
 </main>
