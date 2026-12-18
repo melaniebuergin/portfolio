@@ -33,7 +33,7 @@ register_post_type('photographicproject', [
     'capability_type' => 'post',
     'show_in_rest' => false,
     'rewrite' => [
-        'slug' => 'projekt',
+        'slug' => 'photographicproject',
         'with_front' => false,
         'pages' => true,
         'feeds' => true,

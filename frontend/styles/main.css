@@ -5,6 +5,7 @@
 :root {
     /* colors */
     --color-white: #F9F9F7;
+    --color-blue: #F2F2F4;
     --color-black: #222222;
     --color-gray: #CBCBCB;
     --color-accent: #ff0000;
@@ -23,6 +24,26 @@
     align-items: center;
     overflow: visible;
 }
+
+/* Fonts */
+
+    h1{
+        font-family: "MonteCarlo", cursive;
+            font-size: clamp(38px, 4vw, 65px);
+            font-weight: 400;
+            line-height: 1.1;
+            margin: 0 0 25px;
+    }
+
+ .back-link {
+        font-family: "Iosevka Charon Mono", monospace;
+        font-size: 11px;
+        text-decoration: none;
+        text-transform: uppercase;
+        color: #222;
+        margin-bottom: 35px;
+    }
+
 
 /* Styling of all available layout components. */
 [data-layout="header"] {
@@ -107,7 +128,6 @@
 /* Styling of all available page components. */
 [data-page] {
     width: 100%;
-    min-height: 100vh;
 
     display: flex;
     flex-direction: column;
@@ -120,6 +140,221 @@
 
     background-color: #F9F9F7;
 }
+
+
+
+[data-module="overview_projects"] {
+    
+        width: 90vw;
+        padding: 0 0;
+        margin: 0 0;
+    
+    .project-overview {
+        background-color: var(--color-blue);
+        margin: 0 0;
+        padding: 4%;
+        box-sizing: border-box;
+        min-height: 95vh;
+    }
+
+    /* Zurück-Link */
+    .project-back {
+        font-family: "Iosevka Charon Mono", monospace;
+            font-size: 11px;
+            text-decoration: none;
+            text-transform: uppercase;
+            color: #222;
+            margin-bottom: 35px;
+    }
+
+    .project-back:hover {
+        opacity: 0.5;
+    }
+
+    /* Titel Projekt-Bibliothek */
+    .project-library-title {
+        font-family: "MonteCarlo";
+        text-align: center;
+        margin: 0 0 80px;
+        font-size: clamp(80px, 8vw, 115px);
+        font-weight: normal;
+        line-height: 0.9;
+        color: var(--color-black);
+        margin: 13% 0% 12% 0%;
+    }
+
+    .project-library-title small {
+        display: block;
+        font-family: "Iosevka Charon Mono", monospace;
+        font-weight: 300;
+        font-size: 25px;
+        font-style: normal;
+        text-transform: uppercase;
+        margin-left: 180px;
+        margin-top: 10px;
+    }
+
+    /* Projektgrid */
+    .projectgrid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 22px;
+        margin: 0 auto;
+    }
+
+    /* Einzelne Projektkarte */
+    .projectcard {
+        display: block;
+        background-color: #fff;
+        width: 30%;
+        padding: 18px;
+        text-decoration: none;
+        color: #222;
+        text-align: center;
+        transition: transform 0.3s ease;
+        filter: drop-shadow(color-mix(in srgb, var(--color-black) 15%, transparent) 5px 5px 5px)
+    }
+
+    .projectcard:hover {
+        transform: translateY(-5px);
+    }
+
+    /* Projektbild */
+    .projectcard .project-image {
+        display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    }
+
+    /* Projektinformationen */
+    .projectcard-info {
+        padding: 22px 5px 12px;
+    }
+
+    .projectcard-title {
+        margin: 0;
+        font-size: 18px;
+        font-family: "Iosevka Charon Mono", monospace;
+        text-transform: uppercase;
+        font-weight: normal;
+    }
+
+    .projectcard-date {
+        font-family: "Iosevka Charon Mono", monospace;
+        margin: 8px 0 0;
+        font-size: 12px;
+        letter-spacing: 0.5px;
+    }
+
+    /* BREAKPOINT: md */
+    @media (max-width: 768px) {
+        .projectgrid {
+            gap: 18px;
+        }
+
+        .projectcard {
+            flex-basis: calc((100% - 18px) / 2);
+            padding: 14px;
+        }
+
+        .project-library-title {
+            font-size: clamp(65px, 11vw, 85px);
+        }
+
+        .project-library-title small {
+            font-size: 20px;
+            margin-left: 90px;
+        }
+
+        .projectcard-title {
+            font-size: 16px;
+        }
+    }
+
+
+    /* BREAKPOINT: sm */
+    @media (max-width: 640px) {
+        .project-overview {
+            padding: 25px 5%;
+        }
+
+        .project-library-title {
+            font-size: 65px;
+            margin: 100px 0 65px;
+        }
+
+        .project-library-title small {
+            font-size: 17px;
+            margin-left: 75px;
+        }
+
+        .project-back {
+            margin-bottom: 40px;
+        }
+
+        .projectcard {
+            padding: 12px;
+        }
+    }
+
+
+    /* BREAKPOINT: xs */
+    @media (max-width: 425px) {
+        .projectgrid {
+            gap: 20px;
+        }
+
+        .projectcard {
+            flex-basis: 100%;
+        }
+
+        .project-library-title {
+            font-size: 58px;
+            margin: 85px 0 55px;
+        }
+
+        .project-library-title small {
+            font-size: 15px;
+            margin-left: 65px;
+        }
+
+        .projectcard-info {
+            padding: 18px 5px 10px;
+        }
+    }
+
+
+    /* BREAKPOINT: xxs */
+    @media (max-width: 400px) {
+        .project-overview {
+            padding: 20px 4%;
+        }
+
+        .project-library-title {
+            font-size: 50px;
+        }
+
+        .project-library-title small {
+            font-size: 13px;
+            margin-left: 55px;
+        }
+
+        .project-back {
+            font-size: 10px;
+        }
+
+        .projectcard-title {
+            font-size: 14px;
+        }
+
+        .projectcard-date {
+            font-size: 11px;
+        }
+    }
+}
+
 
 /* ====================================================
 Styling PROJEKTSEITEN:  PHOTOGRAPHIC PROJECT 
@@ -180,22 +415,7 @@ Styling PROJEKTSEITEN:  PHOTOGRAPHIC PROJECT
             justify-content: center;
         }
 
-        .back-link {
-            font-family: "Iosevka Charon Mono", monospace;
-            font-size: 11px;
-            text-decoration: none;
-            text-transform: uppercase;
-            color: #222;
-            margin-bottom: 35px;
-        }
 
-        .project-title {
-            font-family: "MonteCarlo", cursive;
-            font-size: clamp(38px, 4vw, 65px);
-            font-weight: 400;
-            line-height: 1.1;
-            margin: 0 0 25px;
-        }
 
         .lead-text {
             font-family: "Iosevka Charon Mono", monospace;
@@ -570,22 +790,6 @@ Styling PROJEKTSEITEN:  PHOTOGRAPHIC PROJECT
         justify-content: center;
     }
 
-    .back-link {
-        font-family: "Iosevka Charon Mono", monospace;
-        font-size: 11px;
-        text-decoration: none;
-        text-transform: uppercase;
-        color: #222;
-        margin-bottom: 35px;
-    }
-
-    .project-title {
-        font-family: "MonteCarlo", cursive;
-        font-size: clamp(38px, 4vw, 65px);
-        font-weight: 400;
-        line-height: 1.1;
-        margin: 0 0 25px;
-    }
 
     .lead-text {
         font-family: "Iosevka Charon Mono", monospace;

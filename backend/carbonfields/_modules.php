@@ -13,6 +13,18 @@ Container::make('post_meta', 'Module')
                 Field::make('image', 'image', 'Bild')->set_required(),
             ])
             // todo: add new modules here
+            ->add_fields('overview_projects', 'Übersicht Projekte', [
+                Field::make('association', 'selection', 'Auswahl Projekte')
+                ->set_types([
+                        [
+                            'type' => 'post',
+                            'post_type' => [
+                                'graphicproject',
+                                'photographicproject'
+                            ]
+                        ]
+                    ])
+            ])
             // -> SETTINGS
             ->set_layout('tabbed-vertical')
     ]);
@@ -28,6 +40,13 @@ function render_modules (): void {
         switch ($module['_type']) {
             case 'example':
                 $module['image'] = get_media_by_id($module['image'], 'full');
+
+            case 'overview_projects':
+                $module['selection'] = array_map(function ($item) {
+                    return (int) $item['id'];
+                }, $module['selection']);
+
+
                 break;
                 // todo: add data modifications for modules here as a new case
         }

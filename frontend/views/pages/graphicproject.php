@@ -10,7 +10,7 @@ $graphicproject = get_graphicproject_by_id( get_the_ID() );
             <!-- Projekttext -->
             <div class="hero-text-container">
 
-                <a class="back-link" href="#">
+                <a class="back-link" href="projekte">
                     &lt; Zur Bibliothek
                 </a>
 
