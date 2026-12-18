@@ -7,5 +7,9 @@ require_once __DIR__ . '/backend/tax/index.php';
 require_once __DIR__ . '/backend/carbonfields/index.php';
 require_once __DIR__ . '/backend/getter/index.php';
 
+require_once __DIR__ . '/backend/helpers/project-navigation.php';
+
 // Frontend JavaScript laden
 require_once __DIR__ . '/frontend/scripts.php';
+
+

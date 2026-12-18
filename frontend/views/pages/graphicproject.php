@@ -67,10 +67,18 @@ $graphicproject = get_graphicproject_by_id( get_the_ID() );
             </div>
         
         </section>
-        <a class="next-project-link" href="#">
-            Nächstes Projekt &gt;
+        
+
+        <?php
+            $next_project = portfolio_get_next_project();
+            if ( $next_project ) :
+        ?>
+        <a href="<?= esc_url( get_permalink( $next_project->ID ) ); ?>" class="next-project-link">
+            Zum nächsten Projekt >
         </a>
-    
+
+        <?php endif; ?>
+
     </section>
 
 
