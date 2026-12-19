@@ -147,7 +147,7 @@
     margin: 0;
     padding: 0;
 
-    background-color: #F9F9F7;
+    background-color: var(--color-white);
 }
 
 
@@ -1131,7 +1131,7 @@ Styling PROJEKTSEITEN:  PHOTOGRAPHIC PROJECT
     padding: 0;
     box-sizing: border-box;
 
-    background-color: #F9F9F7;
+    background-color: var(--color-white);
 
 
     /* =====================================
@@ -1145,7 +1145,7 @@ Styling PROJEKTSEITEN:  PHOTOGRAPHIC PROJECT
         padding: 4%;
         box-sizing: border-box;
 
-        background-color: #E7EBF3;
+        background-color: var(--color-blue);
 
         display: flex;
         flex-direction: column;
@@ -1606,7 +1606,7 @@ Styling PROJEKTSEITEN:  PHOTOGRAPHIC PROJECT
     padding: 0;
     box-sizing: border-box;
 
-    background-color: #F9F9F7;
+    background-color: var(--color-white);
 
 
     /* =====================================
@@ -1620,7 +1620,7 @@ Styling PROJEKTSEITEN:  PHOTOGRAPHIC PROJECT
         padding: 4%;
         box-sizing: border-box;
 
-        background-color: #E7EBF3;
+        background-color: var(--color-blue);
 
         display: flex;
         flex-direction: column;
@@ -1732,7 +1732,7 @@ Styling PROJEKTSEITEN:  PHOTOGRAPHIC PROJECT
         padding: 5% 4%;
         box-sizing: border-box;
 
-        background-color: #E7EBF3;
+        background-color: var(--color-blue);
 
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
