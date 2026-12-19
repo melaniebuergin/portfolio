@@ -33,22 +33,78 @@ Container::make('post_meta', 'Module')
                 Field::make('image', 'about_image', 'Portrait')->set_required(),
             ])
 
+             // neues Module: Home-Seite
+            ->add_fields('home_page', 'Home', [
+                Field::make('text', 'hover_text', 'Hover Text')->set_required(),
+                Field::make('text', 'item_link', 'Link')
+                ->set_attribute('type', 'url')
+                ->set_help_text('Bitte eine vollständige URL eingeben.'),
+                Field::make('image', 'item_image', 'Gegenstand')->set_required(),
+            ])
+
 
             // -> SETTINGS
             ->set_layout('tabbed-vertical')
     ]);
 
-// -> Funktion, um die Module und die entsprechenden Templates auf der Seite zu laden
-function render_modules (): void {
+
+// Funktion, um die Module und die entsprechenden Templates auf der Seite zu laden
+function render_modules(): void {
     $modules = carbon_get_the_post_meta('modules');
+
     if (empty($modules)) {
         return;
     }
+
+    // Alle Home-Page-Module sammeln
+    $home_items = [];
+
     foreach ($modules as $module) {
-        // -> Modifiziere die Daten des Moduls, falls nötig, basierend auf dem Modultyp
+        if ($module['_type'] === 'home_page') {
+            // Bild-ID in Bilddaten umwandeln
+            if (!empty($module['item_image'])) {
+                $module['item_image'] = get_media_by_id(
+                    $module['item_image'],
+                    'full'
+                );
+            }
+
+            $home_items[] = $module;
+        }
+    }
+
+    // Module in der ursprünglichen Reihenfolge ausgeben
+    $home_rendered = false;
+
+    foreach ($modules as $module) {
+
+        // Home-Page-Module gemeinsam und nur einmal ausgeben
+        if ($module['_type'] === 'home_page') {
+            if (!$home_rendered) {
+                get_template_part(
+                    'frontend/views/modules/home_page',
+                    null,
+                    [
+                        'data' => [
+                            'items' => $home_items
+                        ]
+                    ]
+                );
+
+                $home_rendered = true;
+            }
+
+            continue;
+        }
+
+        // Daten je nach Modultyp bearbeiten
         switch ($module['_type']) {
             case 'example':
-                $module['image'] = get_media_by_id($module['image'], 'full');
+                $module['image'] = get_media_by_id(
+                    $module['image'],
+                    'full'
+                );
+                break;
 
             case 'overview_projects':
                 $module['selection'] = array_map(function ($item) {
@@ -56,12 +112,15 @@ function render_modules (): void {
                 }, $module['selection']);
                 break;
 
-             case 'about_page':
-                $module['about_image'] = get_media_by_id($module['about_image'], 'full');
+            case 'about_page':
+                $module['about_image'] = get_media_by_id(
+                    $module['about_image'],
+                    'full'
+                );
                 break;
-                // todo: add data modifications for modules here as a new case
         }
-        // -> Laden des Templates basierend auf dem Modultyp und weitergeben der Daten
+
+        // Passendes Template laden
         get_template_part(
             'frontend/views/modules/' . $module['_type'],
             null,
