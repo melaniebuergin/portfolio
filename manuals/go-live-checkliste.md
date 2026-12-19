@@ -30,7 +30,7 @@
 - [ ] 🔴 Die Webseite hat, falls nötig, einen Cookie-Banner installiert. [Mehr zu Cookie-Bannern](https://www.hostpoint.ch/blog/das-neue-dsg-und-der-cookie-banner-wirrwarr-was-gilt-denn-nun-eigentlich/)
 
 ### Allgemeines
-- [ ] 🟢 Das Projekt liegt auf GitHub.
+- [x] 🟢 Das Projekt liegt auf GitHub.
 - [x] 🟠 Das Projekt hat ein Favicon.
 - [ ] 🟠 Auto-Updates für Plugins sind aktiviert oder ein Update-Zyklus ist definiert und geplant.
 

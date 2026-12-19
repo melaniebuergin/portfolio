@@ -150,6 +150,11 @@
     background-color: var(--color-white);
 }
 
+[data-module="textbaustein"] {
+   
+    width: 90vw;
+    height: 90vh;
+}
 
 [data-module="home_page"] {
     width: 90vw;

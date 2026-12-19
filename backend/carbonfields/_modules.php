@@ -42,6 +42,12 @@ Container::make('post_meta', 'Module')
                 Field::make('image', 'item_image', 'Gegenstand')->set_required(),
             ])
 
+            // -> Text
+            ->add_fields('textbaustein', 'Textbaustein', [
+                Field::make('text', 'title_baustein', 'Titel')->set_required(),
+                Field::make('rich_text', 'text_baustein', 'Text')->set_required(),
+            ])
+
 
             // -> SETTINGS
             ->set_layout('tabbed-vertical')
