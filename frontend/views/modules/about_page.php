@@ -20,14 +20,18 @@ js_log($data)
 
         <div class="aboutgrid">
 
-            <div class="paper-background"
-                style="background-image: url('https://portfolio.melaniesue.ch/wp-content/uploads/2026/12/papier-scaled.png');">
-            </div>
+            <div class="group-textarea">
+               <div class="paper-background"
+                    style="background-image: url('https://portfolio.melaniesue.ch/wp-content/uploads/2026/12/papier-scaled.png');">
+                </div>
 
-            <div class="about-textarea">
-                <h1><?= $data['title'] ?></h1>
-                 <p><?= $data['about_text'] ?></p>
+                <div class="about-textarea">
+                    <h1><?= $data['title'] ?></h1>
+                    <p><?= $data['about_text'] ?></p>
+                </div> 
             </div>
+            
+            
 
             <div>
                 <img src="<?= $data['about_image']['src'] ?>" alt="<?= $data['about_image']['alt'] ?>" />
