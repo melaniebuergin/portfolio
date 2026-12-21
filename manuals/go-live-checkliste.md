@@ -19,23 +19,23 @@
 - [x] 🟠 Ich habe alle Plugins, die ich nicht brauche, gelöscht.
 - [x] 🟠 Ich habe alle Themes, die ich nicht brauche, gelöscht.
 - [x] 🔴 Ich habe nur Nutzer:innen in meinem Backend, welche wirklich auch Zugang dazu brauchen. 
-- [ ] 🟠 Ich habe [Updraft-Plus](#updraft-plus) installiert und konfiguriert.
+- [x] 🟠 Ich habe [Updraft-Plus](#updraft-plus) installiert und konfiguriert.
 
 ### Performance
 - [x] 🟠 Ich habe mit Google Lighthouse einen Performance-Check durchgeführt und wo nötig Optimierungen vorgenommen.
 
 ### Rechtliches
-- [ ] 🔴 Die Webseite hat ein korrektes Impressum. [Mehr zur Impressumspflicht](https://www.hostpoint.ch/blog/impressumspflicht-f%C3%BCr-websites/)
-- [ ] 🔴 Die Webseite hat eine korrekte Datenschutzpage, welche in den Einstellungen verlinkt ist. [Mehr zur Datenschutzerklärung](https://www.edoeb.admin.ch/de/datenschutzerklaerungen-im-internet)
-- [ ] 🔴 Die Webseite hat, falls nötig, einen Cookie-Banner installiert. [Mehr zu Cookie-Bannern](https://www.hostpoint.ch/blog/das-neue-dsg-und-der-cookie-banner-wirrwarr-was-gilt-denn-nun-eigentlich/)
+- [x] 🔴 Die Webseite hat ein korrektes Impressum. [Mehr zur Impressumspflicht](https://www.hostpoint.ch/blog/impressumspflicht-f%C3%BCr-websites/)
+- [x] 🔴 Die Webseite hat eine korrekte Datenschutzpage, welche in den Einstellungen verlinkt ist. [Mehr zur Datenschutzerklärung](https://www.edoeb.admin.ch/de/datenschutzerklaerungen-im-internet)
+- [x] 🔴 Die Webseite hat, falls nötig, einen Cookie-Banner installiert. [Mehr zu Cookie-Bannern](https://www.hostpoint.ch/blog/das-neue-dsg-und-der-cookie-banner-wirrwarr-was-gilt-denn-nun-eigentlich/)
 
 ### Allgemeines
 - [x] 🟢 Das Projekt liegt auf GitHub.
 - [x] 🟠 Das Projekt hat ein Favicon.
-- [ ] 🟠 Auto-Updates für Plugins sind aktiviert oder ein Update-Zyklus ist definiert und geplant.
+- [x] 🟠 Auto-Updates für Plugins sind aktiviert oder ein Update-Zyklus ist definiert und geplant.
 
 ### Final Touches
-- [ ] 🔴 Basic-Auth ist entfernt.
+- [x] 🔴 Basic-Auth ist entfernt.
 - [ ] 🟢 Ich habe den [Uptime-Robot](#uptime-robot) installiert und meine Webseite hinzugefügt.
 
 ## Checkliste pro Tools

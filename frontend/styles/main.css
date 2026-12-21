@@ -35,6 +35,15 @@
             margin: 0 0 25px;
     }
 
+
+    h3{
+        font-family: "MonteCarlo";
+        font-size: clamp(25px, 2vw, 32px);
+        font-weight: 400;
+        line-height: 0.5;
+        margin: 40px 0 20px;
+    }
+
  .back-link {
         font-family: "Iosevka Charon Mono", monospace;
         font-size: 11px;
@@ -52,6 +61,9 @@
         color: var(--color-black);
         margin-bottom: 35px;
     }
+
+
+    
 
 
 /* Styling of all available layout components. */
@@ -132,6 +144,19 @@
 
         }
     }
+}
+
+
+[data-module="textbaustein"] .text {
+    font-size: 20px !important;
+    font-family: "Iosevka Charon Mono", monospace;
+    font-size: 12px;
+    text-decoration: none;
+    text-align: left;
+    color: var(--color-black);
+    margin-bottom: 35px;
+    line-height: 1.6 !important;
+    
 }
 
 /* Styling of all available page components. */

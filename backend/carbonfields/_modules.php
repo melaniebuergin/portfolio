@@ -44,7 +44,7 @@ Container::make('post_meta', 'Module')
 
             // -> Text
             ->add_fields('textbaustein', 'Textbaustein', [
-                Field::make('text', 'title_baustein', 'Titel')->set_required(),
+                Field::make('text', 'title_baustein', 'Titel'),
                 Field::make('rich_text', 'text_baustein', 'Text')->set_required(),
             ])
 
